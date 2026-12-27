@@ -1,0 +1,90 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <a href="/catalog" class="text-blue-600 text-sm hover:underline mb-4 inline-block">← Kembali ke Katalog</a>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Book Cover -->
+        <div class="lg:col-span-4">
+            {% if book.cover_image %}
+            <img src="{{ book.cover_image }}" alt="{{ book.title }}" class="w-full rounded-xl shadow-lg border border-gray-200">
+            {% else %}
+            <div class="w-full h-96 bg-gray-200 rounded-xl flex items-center justify-center border border-gray-300">
+                <i class="fas fa-book text-gray-400 text-4xl"></i>
+            </div>
+            {% endif %}
+
+            {% if book.is_digital %}
+            <div class="mt-6">
+                <a href="/books/{{ book.id }}/read" class="w-full py-4 bg-blue-600 text-white text-lg font-bold rounded-xl hover:bg-blue-700 transition shadow-lg flex items-center justify-center gap-2">
+                    <i class="fas fa-book-reader"></i> Baca Langsung Sekarang
+                </a>
+            </div>
+            {% else %}
+            <div class="mt-6">
+                <a href="#" class="w-full py-4 bg-gray-200 text-gray-500 text-lg font-bold rounded-xl flex items-center justify-center gap-2 cursor-not-allowed">
+                    <i class="fas fa-book"></i> Buku Fisik (Pinjam di Perpustakaan)
+                </a>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Book Info -->
+        <div class="lg:col-span-8">
+            <div class="flex items-center gap-2 mb-2">
+                {% if book.is_digital %}
+                <span class="text-xs bg-blue-100 text-blue-700 font-medium px-2.5 py-0.5 rounded">Buku Digital</span>
+                {% endif %}
+                {% if book.available_copies > 0 %}
+<span class="text-xs bg-green-100 text-green-700 font-medium px-2.5 py-0.5 rounded">Tersedia</span>
+{% else %}
+<span class="text-xs bg-red-100 text-red-700 font-medium px-2.5 py-0.5 rounded">Sedang Dipinjam</span>
+{% endif %}
+            </div>
+
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">{{ book.title }}</h1>
+            <p class="text-lg text-gray-600 mb-2"><i class="fas fa-user mr-1"></i> {{ book.author }}</p>
+            {% if book.publisher %}<p class="text-gray-500 mb-2"><i class="fas fa-building mr-1"></i> {{ book.publisher }}</p>{% endif %}
+            {% if book.isbn %}<p class="text-gray-500 mb-2"><i class="fas fa-hashtag mr-1"></i> ISBN: {{ book.isbn }}</p>{% endif %}
+            {% if book.publication_year %}<p class="text-gray-500 mb-2"><i class="fas fa-calendar mr-1"></i> {{ book.publication_year }}</p>{% endif %}
+            {% if book.category_name %}<p class="text-gray-500 mb-2"><i class="fas fa-tag mr-1"></i> {{ book.category_name }}</p>{% endif %}
+
+            <div class="mt-6">
+                <h3 class="font-bold text-gray-900 mb-2">Sinopsis</h3>
+                <p class="text-gray-700 leading-relaxed">{{ book.synopsis.unwrap_or("Sinopsis belum tersedia.") }}</p>
+            </div>
+
+            <div class="mt-6 pt-6 border-t border-gray-200">
+                <h3 class="font-bold text-gray-900 mb-2">Detail Buku</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
+                    <div class="bg-gray-50 p-3 rounded">
+                        <div class="text-xs text-gray-500 uppercase">Total Stok</div>
+                        <div class="font-medium text-gray-900">{{ book.total_copies }}</div>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded">
+                        <div class="text-xs text-gray-500 uppercase">Tersedia</div>
+                        <div class="font-medium text-gray-900">{{ book.available_copies }}</div>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded">
+                        <div class="text-xs text-gray-500 uppercase">Dibaca</div>
+                        <div class="font-medium text-gray-900">{{ book.views_count }} kali</div>
+                    </div>
+                </div>
+            </div>
+
+            {% if book.is_digital %}
+            <div class="mt-6 pt-6 border-t border-gray-200 bg-blue-50 p-4 rounded-xl">
+                <h3 class="font-bold text-blue-900 mb-2">📖 Baca Langsung di Browser</h3>
+                <p class="text-blue-700 text-sm mb-3">Klik tombol di bawah untuk membuka buku dalam pembaca PDF/EPUB bawaan browser. Tidak perlu download, tidak perlu login.</p>
+                <a href="/books/{{ book.id }}/read" class="w-full py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition flex items-center justify-center gap-2">
+                    <i class="fas fa-book-open"></i> Buka Pembaca Buku
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

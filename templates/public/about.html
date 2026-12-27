@@ -1,0 +1,33 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Tentang Kami{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <h1 class="text-3xl font-bold text-gray-900 mb-6">Tentang {{ app_name }}</h1>
+    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200">
+        <p class="text-gray-700 leading-relaxed mb-4">
+            {{ app_name }} adalah perpustakaan digital terbuka yang berkomitmen untuk memberikan akses gratis terhadap pengetahuan bagi semua orang, tanpa diskriminasi dan tanpa syarat keanggotaan.
+        </p>
+        <p class="text-gray-700 leading-relaxed mb-4">
+            Kami percaya bahwa setiap orang berhak mendapatkan informasi berkualitas. Oleh karena itu, seluruh koleksi buku digital kami dapat dibaca langsung oleh siapa saja, kapan saja, dan di mana saja.
+        </p>
+        <h3 class="text-xl font-bold text-gray-900 mt-8 mb-2">Visi & Misi</h3>
+        <ul class="list-disc list-inside text-gray-700 space-y-2 mb-4">
+            <li>Menyediakan akses gratis dan terbuka terhadap koleksi buku digital</li>
+            <li>Mendukung literasi dan pendidikan di seluruh Indonesia</li>
+            <li>Melestarikan karya-karya berharga dalam format digital</li>
+            <li>Memberikan layanan perpustakaan yang profesional dan bermutu</li>
+        </ul>
+        <h3 class="text-xl font-bold text-gray-900 mt-8 mb-2">Fitur Unggulan</h3>
+        <ul class="list-disc list-inside text-gray-700 space-y-2 mb-4">
+            <li>Buka untuk semua — tidak perlu daftar anggota untuk membaca</li>
+            <li>Koleksi digital yang terus bertambah</li>
+            <li>Pencarian dan filter yang mudah</li>
+            <li>Pembaca buku di browser (PDF/EPUB)</li>
+            <li>Opsi keanggunaan untuk fitur lanjutan (peminjaman fisik, favorit, progres baca)</li>
+            <li>REST API untuk aplikasi mobile</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

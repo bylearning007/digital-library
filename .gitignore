@@ -1,0 +1,32 @@
+# Build artifacts
+/target/
+
+# Database
+database.sqlite
+database.sqlite-*
+
+# Environment variables (contains secrets)
+.env
+
+# Logs
+*.log
+
+# IDE
+.idea/
+.vscode/
+.DS_Store
+
+# Static CSS (generated)
+static/css/output.css
+
+# Uploaded files (user-generated content)
+/uploads/
+static/uploads/books/*
+!static/uploads/books/*.pdf
+
+# macOS
+*.swp
+*.swo
+
+# Rust
+*.rs.bak

@@ -1,0 +1,56 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Membaca {{ book.title }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    #pdfjs-container { width: 100%; height: calc(100vh - 160px); border: 1px solid #e5e7eb; border-radius: 8px; background: #f3f4f6; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <nav class="flex items-center gap-2 mb-6">
+        <a href="/books/{{ book.id }}" class="text-blue-600 hover:underline text-sm"><i class="fas fa-arrow-left"></i> Kembali ke Detail</a>
+    </nav>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="bg-gray-100 px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+            <div>
+                <h2 class="font-bold text-gray-900">{{ book.title }}</h2>
+                <p class="text-sm text-gray-500">{{ book.author }} · {{ book.category_name.unwrap_or("") }}</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="window.print()" class="px-3 py-2 bg-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-300 flex items-center gap-1">
+                    <i class="fas fa-print"></i> Print
+                </button>
+                <button onclick="downloadFile()" class="px-3 py-2 bg-blue-600 text-white text-sm font-medium rounded hover:bg-blue-700 flex items-center gap-1">
+                    <i class="fas fa-download"></i> Unduh
+                </button>
+            </div>
+        </div>
+
+        <div class="p-6">
+            {% if book.file_path %}
+            <iframe src="{{ book.file_path }}" id="pdfjs-container" class="w-full" title="Pembaca Buku"></iframe>
+            {% else %}
+            <div class="h-full flex flex-col items-center justify-center text-gray-400">
+                <i class="fas fa-file-pdf text-6xl mb-4"></i>
+                <p class="text-lg">File buku tidak tersedia untuk dibaca online.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        function downloadFile() {
+            const link = document.createElement('a');
+            link.href = '{{ book.file_path }}';
+            link.download = '{{ book.title }}';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Laporan{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto py-8 px-4">
+    <h1 class="text-2xl font-bold text-gray-900 mb-6">Laporan Perpustakaan</h1>
+    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+        <div class="space-y-4">
+            <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                <span class="text-gray-700">Total Koleksi Buku</span>
+                <span class="font-bold text-gray-900">{{ total_books }}</span>
+            </div>
+            <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                <span class="text-gray-700">Total Anggota</span>
+                <span class="font-bold text-gray-900">{{ total_members }}</span>
+            </div>
+            <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                <span class="text-gray-700">Peminjaman Aktif</span>
+                <span class="font-bold text-gray-900">{{ active_loans }}</span>
+            </div>
+            <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                <span class="text-gray-700">Total Donasi Terkumpul</span>
+                <span class="font-bold text-gray-900">Rp {{ total_donations }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

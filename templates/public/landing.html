@@ -1,0 +1,151 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Beranda{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white py-20 lg:py-32 overflow-hidden">
+    <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -mr-24 -mt-24"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-indigo-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -ml-24 -mb-24"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-3xl text-center mx-auto">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-100 text-sm font-medium mb-6 border border-blue-500/30">
+                <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span></span>
+                Buka untuk semua
+            </span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                Perpustakaan Digital<br>
+                <span class="text-blue-300">Tanpa Batas, Tanpa Syarat</span>
+            </h1>
+            <p class="text-xl text-blue-100 mb-8 max-w-lg mx-auto leading-relaxed">
+                Akses ribuan buku digital secara gratis. Setiap pengunjung dapat langsung membaca seluruh koleksi tanpa harus menjadi anggota terlebih dahulu. Keanggunaan adalah pilihan untuk fitur tambahan seperti peminjaman buku fisik dan penyimpanan progres baca.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/catalog" class="flex-1 sm:flex-none px-8 py-4 bg-white text-blue-900 font-bold text-lg rounded-xl hover:bg-blue-50 transition shadow-lg flex items-center justify-center gap-2">
+                    <i class="fas fa-book-open"></i> Jelajahi Koleksi
+                </a>
+                <a href="/donasi" class="flex-1 sm:flex-none px-8 py-4 bg-transparent text-white border border-blue-300 hover:bg-blue-500/20 font-bold text-lg rounded-xl transition flex items-center justify-center gap-2">
+                    <i class="fas fa-heart"></i> Donasi
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics -->
+<section class="bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                <div class="text-blue-600 text-3xl font-bold mb-2">{{ total_books }}</div>
+                <div class="text-sm text-gray-500">Koleksi Buku</div>
+            </div>
+            <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                <div class="text-blue-600 text-3xl font-bold mb-2">{{ total_categories }}</div>
+                <div class="text-sm text-gray-500">Kategori</div>
+            </div>
+            <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                <div class="text-blue-600 text-3xl font-bold mb-2">100%</div>
+                <div class="text-sm text-gray-500">Buka untuk Publik</div>
+            </div>
+            <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                <div class="text-blue-600 text-3xl font-bold mb-2">Gratis</div>
+                <div class="text-sm text-gray-500">Tanpa Biaya Daftar</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Books -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-10">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">Koleksi Unggulan</h2>
+                <p class="text-gray-600">Buku paling populer yang dapat Anda baca sekarang</p>
+            </div>
+            <a href="/catalog" class="text-blue-600 text-sm font-medium hover:underline flex items-center gap-1">
+                Lihat Semua <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+            {% for book in books %}
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition overflow-hidden group">
+                {% if book.cover_image %}
+                <img src="{{ book.cover_image }}" alt="{{ book.title }}" class="w-full h-48 object-cover bg-gray-100">
+                {% else %}
+                <div class="w-full h-48 bg-gray-100 flex items-center justify-center">
+                    <i class="fas fa-book text-gray-400 text-2xl"></i>
+                </div>
+                {% endif %}
+                <div class="p-4">
+                    <div class="flex items-center gap-1 mb-1">
+                        {% if book.is_digital %}
+                        <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded">Digital</span>
+                        {% endif %}
+                        <span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded">Tersedia</span>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 line-clamp-2 mb-1">{{ book.title }}</h3>
+                    <p class="text-sm text-gray-500 mb-3">{{ book.author }}</p>
+                    <a href="/books/{{ book.id }}" class="w-full py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition flex items-center justify-center gap-2">
+                        <i class="fas fa-book-reader"></i> Baca Langsung
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- How it works -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Cara Mengakses Koleksi</h2>
+            <p class="text-gray-600">Sederhana, cepat, dan gratis untuk semua</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="text-center p-6 rounded-lg bg-gray-50">
+                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 text-xl">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-2">1. Cari Buku</h3>
+                <p class="text-sm text-gray-600">Telusuri katalog kami berdasarkan judul, penulis, atau kategori.</p>
+            </div>
+            <div class="text-center p-6 rounded-lg bg-gray-50">
+                <div class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-xl">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-2">2. Baca Langsung</h3>
+                <p class="text-sm text-gray-600">Klik "Baca Langsung" dan nikmati buku di browser Anda, tanpa download.</p>
+            </div>
+            <div class="text-center p-6 rounded-lg bg-gray-50">
+                <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 text-xl">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-2">3. Daftar (Opsional)</h3>
+                <p class="text-sm text-gray-600">Buat akun untuk menyimpan progres baca, favorit, dan pinjam buku fisik.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Donation CTA -->
+{% if donation_enabled %}
+<section class="py-16 bg-blue-50">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-2xl font-bold text-blue-900 mb-4">Bantu Kami Mengembangkan Koleksi</h2>
+        <p class="text-blue-700 mb-8">Donasi Anda akan digunakan untuk menambah koleksi buku digital dan memelihara layanan ini agar tetap gratis untuk semua.</p>
+        <a href="/donasi" class="inline-flex items-center gap-2 px-8 py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition">
+            <i class="fas fa-heart"></i> Beri Donasi Sekarang
+        </a>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}

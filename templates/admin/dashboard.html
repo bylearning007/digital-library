@@ -1,0 +1,41 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <h1 class="text-2xl font-bold text-gray-900 mb-8">Dashboard Admin</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+            <div class="text-xs text-gray-500 uppercase mb-1">Total Buku</div>
+            <div class="text-2xl font-bold text-gray-900">{{ total_books }}</div>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+            <div class="text-xs text-gray-500 uppercase mb-1">Total Anggota</div>
+            <div class="text-2xl font-bold text-gray-900">{{ total_members }}</div>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+            <div class="text-xs text-gray-500 uppercase mb-1">Peminjaman Aktif</div>
+            <div class="text-2xl font-bold text-gray-900">{{ active_loans }}</div>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+            <div class="text-xs text-gray-500 uppercase mb-1">Total Donasi</div>
+            <div class="text-2xl font-bold text-gray-900">Rp {{ total_donations }}</div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+            <h3 class="font-bold text-gray-900 mb-4">Menu Cepat</h3>
+            <ul class="space-y-2">
+                <li><a href="/admin/books" class="block px-4 py-2 text-blue-600 hover:bg-blue-50 rounded">Kelola Buku</a></li>
+                <li><a href="/admin/categories" class="block px-4 py-2 text-blue-600 hover:bg-blue-50 rounded">Kategori</a></li>
+                <li><a href="/admin/members" class="block px-4 py-2 text-blue-600 hover:bg-blue-50 rounded">Anggota</a></li>
+                <li><a href="/librarian/loans" class="block px-4 py-2 text-blue-600 hover:bg-blue-50 rounded">Peminjaman</a></li>
+                <li><a href="/admin/reports" class="block px-4 py-2 text-blue-600 hover:bg-blue-50 rounded">Laporan</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
